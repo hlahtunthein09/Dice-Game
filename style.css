@@ -1,0 +1,432 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins";
+}
+
+body{
+    background: linear-gradient(135deg, #3B82F6 0%, #6366F1 50%, #8B5CF6 100%);
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.container{
+    background-color: aqua;
+    width: 65vw;
+    height: 90vh;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.player_1{
+    background-color: rgb(48, 227, 255);
+    width: 50%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.player_1.active{
+    background-color: #282C35;
+}
+.player_1 .player1_title.active{
+    color: crimson;
+}
+
+/* player_1_blur */
+
+.container .player1_blur{
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.container .player1_blur.active{
+    display: block;
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    left: 50%;
+    background-color: gray;
+    opacity: calc(0.5);
+    z-index: 1;
+    
+}
+
+.player_1 .player1_title{
+   font-size: 3rem;
+   letter-spacing: 0.1rem; 
+}
+
+.player_1 .hold_score{
+    font-size: 5rem;
+    color: red;
+    margin-bottom: 20%;
+}
+
+.player_1 .current_box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: rgb(0, 123, 255);
+
+    border-radius: 10px;
+    padding: 1.3rem;
+    width: 45%;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.player_1 .current_box .current_text{
+    font-size: 1.5rem;
+    margin-bottom: 10%;
+}
+
+.player_1 .current_box .current_score{
+    font-size: 2.5rem;
+}
+
+.player_2{
+    background-color: #cfffc0;
+    width: 50%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.player_2.active{
+    background-color: #282C35;
+}
+.player_2 .player2_title.active{
+    color: crimson;
+}
+
+/* player_2_blur */
+.container .player2_blur{
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.container .player2_blur.active{
+    display: block;
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    right: 50%;
+    background-color: gray;
+    opacity: calc(0.5);
+    z-index: 1;
+    
+}
+
+.player_2 .player2_title{
+   font-size: 3rem;
+   letter-spacing: 0.1rem; 
+}
+
+.player_2 .hold_score{
+    font-size: 5rem;
+    color: red;
+    margin-bottom: 20%;
+}
+
+.player_2 .current_box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: rgb(0, 123, 255);
+
+    border-radius: 10px;
+    padding: 1.3rem;
+    width: 45%;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.player_2 .current_box .current_text{
+    font-size: 1.5rem;
+    margin-bottom: 10%;
+}
+
+.player_2 .current_box .current_score{
+    font-size: 2.5rem;
+}
+
+/* button area */
+.container .button_area{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    z-index: 5;
+}
+
+.button_area .new_game{
+    font-size: 1.5rem;
+    background-color: white;
+    padding: 15px;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    margin-top: 4%;
+    cursor: pointer;
+
+    transition: all 0.1s ease;
+    transform: translateY(0);
+}
+
+.button_area .new_game:hover {
+    background-color: hsl(0, 0%, 90%);
+}
+
+.button_area .new_game:active {
+    background-color: hsl(0, 0%, 100%);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(2px); /* 👈 simulates button press */
+    opacity: calc(1);
+}
+
+.button_area .dice_area{
+    width: 15%;
+    height: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background-color: white; */
+    margin-top: 7%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hidden{
+    visibility: hidden;
+}
+
+.button_area .dice_area img{
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+}
+
+.button_area .roll_btn{
+    font-size: 1.5rem;
+    background-color: white;
+    padding: 15px;
+    border-radius: 50px;
+    margin-top: 6%;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+    transition: all 0.1s ease;
+    transform: translateY(0);
+}
+
+.button_area .roll_btn:hover{
+    background-color: hsl(0, 0%, 90%);
+}
+.button_area .roll_btn:active {
+    background-color: hsl(0, 0%, 100%);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(2px); /* 👈 simulates button press */
+    opacity: calc(1);
+}
+
+.button_area .hold_btn{
+    font-size: 1.5rem;
+    background-color: white;
+    padding: 15px;
+    border-radius: 50px;
+    margin-top: 3%;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+    transition: all 0.1s ease;
+    transform: translateY(0);
+}
+
+.button_area .hold_btn:hover{
+    background-color: hsl(0, 0%, 90%);
+}
+.button_area .hold_btn:active {
+    background-color: hsl(0, 0%, 100%);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(2px); /* 👈 simulates button press */
+    opacity: calc(1);
+}
+
+.button_area .new_game,
+.button_area .roll_btn,
+.button_area .hold_btn{
+    border: none;
+    opacity: calc(0.9);
+}
+/* for responsive layouts */
+
+/* ipad pro */
+@media (max-width: 1024px) and (min-width: 782px) {
+    
+    .container{
+        width: 90vw;
+        height: 80vh;
+    }
+
+    .player_1 .player1_title,
+    .player_2 .player2_title{
+        font-size: 4rem;
+    }
+    
+    .player_1 .hold_score,
+    .player_2 .hold_score{
+        margin-top: 20%;
+        
+    }
+
+    .player_1 .current_box,
+    .player_2 .current_box{
+        margin-top: 10%;
+    }
+    
+    .button_area{
+        margin-top: 15%;
+    }
+
+    .button_area .dice_area{
+        width: 20%;
+        margin-top: 15%;
+        margin-bottom: 10%;
+    }
+}
+
+
+/* I pad */
+@media (max-width: 790px) and (min-width: 430px){
+
+    .container{
+        height: 70vh;
+        width: 90vw;
+    }
+
+    .player_1 .player1_title,
+    .player_2 .player2_title{
+        font-size: 3rem;
+        margin-bottom: 20%;
+    }
+
+    .player_1 .hold_score,
+    .player_2 .hold_score{
+        margin-bottom: 40%;
+    }
+
+    .player_1 .current_box,
+    .player_2 .current_box{
+        width: 55%;
+    }
+
+    .button_area{
+        margin-top: 10%;
+    }
+    .button_area .new_game{
+        font-size: 1rem;
+        padding: 7px;
+    }
+
+    .button_area .dice_area{
+        width: 23%;
+        height: 23%;
+        margin-top: 15%;
+        margin-bottom: 13%;
+    }
+
+    .button_area .roll_btn{
+        font-size: 1rem;
+        padding: 7px;
+    }
+    .button_area .hold_btn{
+        font-size: 1rem;
+        padding: 7px;
+    }
+}
+
+/* Phones */
+@media (max-width: 440px) and (min-width: 390px){
+
+    .container{
+        height: 60vh;
+        width: 90vw;
+        row-gap: 50px;
+    }
+
+    .player_1 .player1_title,
+    .player_2 .player2_title{
+        font-size: 1.4rem;
+        margin-bottom: 20%;
+    }
+
+    .player_1 .hold_score,
+    .player_2 .hold_score{
+        margin-bottom: 40%;
+    }
+
+    .player_1 .current_box,
+    .player_2 .current_box{
+        width: 50%;
+    }
+
+    .player_1 .current_box .current_text,
+    .player_2 .current_box .current_text{
+        font-size: 1rem;
+    }
+
+    .player_1 .current_box .current_score,
+    .player_2 .current_box .current_score{
+        font-size: 2rem;
+    }
+
+    .button_area{
+        margin-top: 25%;
+    }
+    .button_area .new_game{
+        font-size: 0.6rem;
+
+    }
+
+    .button_area .dice_area{
+        width: 23%;
+        height: 23%;
+        /* margin-top: 30%; */
+        /* margin-bottom: 25%; */
+    }
+
+    .button_area .roll_btn{
+        font-size: 0.5rem;
+    }
+    .button_area .hold_btn{
+        font-size: 0.5rem;
+    }
+}
+
